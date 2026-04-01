@@ -231,7 +231,14 @@ LabelResult get_labels(std::vector<std::vector<size_t>> const & data,
                                },
                                .number_of_user_bins = histograms.size()};
 
-    seqan::hibf::interleaved_bloom_filter ibf{config};
+    size_t const max_elements = std::ranges::max_element(histograms,
+                                                         std::ranges::less{},
+                                                         [](auto const & hist)
+                                                         {
+                                                             return hist.size();
+                                                         })
+                                    ->size();
+    seqan::hibf::interleaved_bloom_filter ibf{config, std::max<size_t>(histograms.size(), max_elements)};
     auto agent = ibf.membership_agent();
 #endif
 
