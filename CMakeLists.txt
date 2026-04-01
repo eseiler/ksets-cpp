@@ -5,7 +5,7 @@
 cmake_minimum_required (VERSION 3.25)
 
 # Define the application name and version.
-project (app-template
+project (ksets-cpp
          LANGUAGES CXX
          VERSION 1.0.0
          DESCRIPTION "My application description"
@@ -39,12 +39,12 @@ CPMGetPackage (sharg) # Argument parser
 add_subdirectory (src)
 
 # An option to disable configuring and building the tests. Tests are enabled if this is the main CMakeLists.txt.
-# It can be used when calling CMake: `cmake .. -Dapp-template_TEST=OFF`.
+# It can be used when calling CMake: `cmake .. -Dksets-cpp_TEST=OFF`.
 # It is good practice to allow disabling tests. If another project includes your application,
 # it might not want to build your tests.
-option (${PROJECT_NAME}_TEST "Enable testing for ${PROJECT_NAME}." ${PROJECT_IS_TOP_LEVEL})
+option (ksets-cpp_TEST "Enable testing for ksets-cpp." ${PROJECT_IS_TOP_LEVEL})
 
-if (${PROJECT_NAME}_TEST)
+if (ksets-cpp_TEST)
     enable_testing () # Makes ctest work in root build directory.
     # Add the tests. This will include `test/CMakeLists.txt`.
     add_subdirectory (test EXCLUDE_FROM_ALL)
