@@ -1,55 +1,90 @@
-// SPDX-FileCopyrightText: 2006-2025 Knut Reinert & Freie Universität Berlin
-// SPDX-FileCopyrightText: 2016-2025 Knut Reinert & MPI für molekulare Genetik
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-FileCopyrightText: 2006-2026 Knut Reinert & Freie Universität Berlin
+// SPDX-FileCopyrightText: 2016-2026 Knut Reinert & MPI für molekulare Genetik
+// SPDX-License-Identifier: BSD-3-Clause
 
-#include <sharg/all.hpp>
+#include <cstdlib>
+#include <exception>
+#include <filesystem>
+#include <iostream>
+#include <random>
+#include <string>
+#include <vector>
 
-#include "fastq_conversion.hpp"
+#include <sharg/parser.hpp>
 
-int main(int argc, char ** argv)
+#include "data_utility.hpp"
+#include "ksets.hpp"
+
+int main(int argc, char * argv[])
 {
-    // Configuration
-    configuration config{};
-
-    // Parser
-    sharg::parser parser{"Fastq-to-Fasta-Converter", argc, argv};
-
-    // General information.
-    parser.info.author = "SeqAn-Team";
-    parser.info.version = "1.0.0";
-
-    // Positional option: The FASTQ file to convert.
-    parser.add_positional_option(config.fastq_input,
-                                 sharg::config{.description = "The FASTQ file to convert.",
-                                               .validator = sharg::input_file_validator{{"fq", "fastq"}}});
-
-    // Open: Output FASTA file. Default: print to terminal - handled in fastq_conversion.cpp.
-    parser.add_option(config.fasta_output,
-                      sharg::config{.short_id = 'o',
-                                    .long_id = "output",
-                                    .description = "The output FASTA file.",
-                                    .default_message = "Print to terminal (stdout)",
-                                    .validator = sharg::output_file_validator{}});
-
-    // Flag: Verose output.
-    parser.add_flag(
-        config.verbose,
-        sharg::config{.short_id = 'v', .long_id = "verbose", .description = "Give more detailed information."});
-
     try
     {
-        parser.parse(); // Trigger command line parsing.
+        std::filesystem::path data_path{};
+        std::filesystem::path rep_data_path{};
+        size_t number_of_clusters{};
+        size_t max_hist_length{20u};
+        size_t max_iter{50u};
+        size_t seed{10u};
+
+        sharg::parser parser{"ksets", argc, argv, sharg::update_notifications::off};
+        parser.info.short_description = "k-sets clustering";
+
+        parser.add_option(data_path,
+                          sharg::config{.short_id = '\0',
+                                        .long_id = "data",
+                                        .description = "Input data file path.",
+                                        .required = true,
+                                        .validator = sharg::input_file_validator{}});
+        parser.add_option(rep_data_path,
+                          sharg::config{.short_id = '\0',
+                                        .long_id = "repdata",
+                                        .description = "Input repdata file path.",
+                                        .validator = sharg::input_file_validator{}});
+        parser.add_option(number_of_clusters,
+                          sharg::config{.short_id = '\0',
+                                        .long_id = "clusters",
+                                        .description = "Number of clusters.",
+                                        .required = true});
+        parser.add_option(max_hist_length,
+                          sharg::config{.short_id = '\0', //
+                                        .long_id = "maxhist",
+                                        .description = "Max histogram length."});
+        parser.add_option(max_iter,
+                          sharg::config{.short_id = '\0', //
+                                        .long_id = "maxiter",
+                                        .description = "Max iterations."});
+        parser.add_option(seed,
+                          sharg::config{.short_id = '\0', //
+                                        .long_id = "seed",
+                                        .description = "Seed."});
+        parser.parse();
+
+        auto data = ksets::read_file(data_path);
+        std::vector<std::vector<size_t>> rep_data =
+            parser.is_option_set("repdata") ? ksets::read_file(rep_data_path) : std::vector<std::vector<size_t>>{};
+        std::mt19937 rng(static_cast<std::mt19937::result_type>(seed));
+
+        auto result = ksets::cluster(data, number_of_clusters, max_hist_length, rep_data, max_iter, &rng);
+
+        std::cout << "k-sets finished\n";
+        std::cout << "samples=" << data.size() << " clusters=" << number_of_clusters << "\n";
+        std::cout << "sumd_total=" << ksets::total_sumd(result.sumd) << "\n";
+        // std::cout << "labels\n";
+        // for (size_t label : result.labels)
+        // {
+        //     std::cout << label << '\n';
+        // }
+
+        return EXIT_SUCCESS;
     }
-    catch (sharg::parser_error const & ext) // Catch user errors.
+    catch (sharg::parser_error const & ex)
     {
-        std::cerr << "Parsing error. " << ext.what() << '\n'; // Give error message.
-        return -1;
+        std::cerr << "Parsing error: " << ex.what() << '\n';
+        return EXIT_FAILURE;
     }
-
-    convert_fastq(config); // Call fastq to fasta converter.
-
-    if (config.verbose) // If flag is set.
-        std::cerr << "Conversion was a success. Congrats!\n";
-
-    return 0;
+    catch (std::exception const & ex)
+    {
+        std::cerr << ex.what() << '\n';
+        return EXIT_FAILURE;
+    }
 }

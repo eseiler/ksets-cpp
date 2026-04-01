@@ -1,8 +1,8 @@
-# SPDX-FileCopyrightText: 2006-2025 Knut Reinert & Freie Universität Berlin
-# SPDX-FileCopyrightText: 2016-2025 Knut Reinert & MPI für molekulare Genetik
+# SPDX-FileCopyrightText: 2006-2026 Knut Reinert & Freie Universität Berlin
+# SPDX-FileCopyrightText: 2016-2026 Knut Reinert & MPI für molekulare Genetik
 # SPDX-License-Identifier: CC0-1.0
 
-set (DATASOURCES_DATA_DIR "${ksets-cpp_SOURCE_DIR}/test/data")
+set (DATASOURCES_DATA_DIR "${ksets_SOURCE_DIR}/test/data")
 
 file (GLOB_RECURSE datasources
       LIST_DIRECTORIES false

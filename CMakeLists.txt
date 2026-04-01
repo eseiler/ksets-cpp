@@ -1,11 +1,11 @@
-# SPDX-FileCopyrightText: 2006-2025 Knut Reinert & Freie Universität Berlin
-# SPDX-FileCopyrightText: 2016-2025 Knut Reinert & MPI für molekulare Genetik
+# SPDX-FileCopyrightText: 2006-2026 Knut Reinert & Freie Universität Berlin
+# SPDX-FileCopyrightText: 2016-2026 Knut Reinert & MPI für molekulare Genetik
 # SPDX-License-Identifier: CC0-1.0
 
 cmake_minimum_required (VERSION 3.25)
 
 # Define the application name and version.
-project (ksets-cpp
+project (ksets
          LANGUAGES CXX
          VERSION 1.0.0
          DESCRIPTION "My application description"
@@ -39,12 +39,12 @@ CPMGetPackage (sharg) # Argument parser
 add_subdirectory (src)
 
 # An option to disable configuring and building the tests. Tests are enabled if this is the main CMakeLists.txt.
-# It can be used when calling CMake: `cmake .. -Dksets-cpp_TEST=OFF`.
+# It can be used when calling CMake: `cmake .. -Dksets_TEST=OFF`.
 # It is good practice to allow disabling tests. If another project includes your application,
 # it might not want to build your tests.
-option (ksets-cpp_TEST "Enable testing for ksets-cpp." ${PROJECT_IS_TOP_LEVEL})
+option (ksets_TEST "Enable testing for ksets." ${PROJECT_IS_TOP_LEVEL})
 
-if (ksets-cpp_TEST)
+if (ksets_TEST)
     enable_testing () # Makes ctest work in root build directory.
     # Add the tests. This will include `test/CMakeLists.txt`.
     add_subdirectory (test EXCLUDE_FROM_ALL)

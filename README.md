@@ -1,10 +1,10 @@
 <!--
-SPDX-FileCopyrightText: 2006-2025 Knut Reinert & Freie Universität Berlin
-SPDX-FileCopyrightText: 2016-2025 Knut Reinert & MPI für molekulare Genetik
+SPDX-FileCopyrightText: 2006-2026 Knut Reinert & Freie Universität Berlin
+SPDX-FileCopyrightText: 2016-2026 Knut Reinert & MPI für molekulare Genetik
 SPDX-License-Identifier: CC0-1.0
 -->
 
-# ksets-cpp [![build status][1]][2] [![codecov][3]][4]
+# ksets [![build status][1]][2] [![codecov][3]][4]
 <!--
     Above uses reference-style links with numbers.
     See also https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#links.
@@ -25,35 +25,35 @@ SPDX-License-Identifier: CC0-1.0
 <!--
     This is the CI badge image:
         `https://img.shields.io/github/workflow/status/` - we do not use GitHub's badges as they are not customisable.
-        `/eseiler/ksets-cpp/` - owner/repository
+        `/eseiler/ksets/` - owner/repository
         `CI%20on%20Linux` - name of the workflow as encoded URL (e.g., whitespace = %20)
         `main` - branch to show
         `?style=flat&logo=github` - use a GitHub-style badge
-        `&label=ksets-cpp%20CI` - text on the badge
+        `&label=ksets%20CI` - text on the badge
         `"Open GitHub actions page"` - this text will be shown on hover
 -->
-[1]: https://img.shields.io/github/actions/workflow/status/eseiler/ksets-cpp/ci_linux.yml?branch=main&style=flat&logo=github&label=ksets-cpp%20CI "Open GitHub actions page"
+[1]: https://img.shields.io/github/actions/workflow/status/eseiler/ksets/ci_linux.yml?branch=main&style=flat&logo=github&label=ksets%20CI "Open GitHub actions page"
 <!--
     This is the CI badge link:
-        `https://github.com/eseiler/ksets-cpp/actions` - actions page of owner/repository
+        `https://github.com/eseiler/ksets/actions` - actions page of owner/repository
         `?query=branch%3Amain` - only show actions that ran on the mater branch
 -->
-[2]: https://github.com/eseiler/ksets-cpp/actions?query=branch%3Amain
+[2]: https://github.com/eseiler/ksets/actions?query=branch%3Amain
 <!--
     This is the Codecov badge image:
-        Codecov offers badges: https://app.codecov.io/gh/eseiler/ksets-cpp/settings/badge
+        Codecov offers badges: https://app.codecov.io/gh/eseiler/ksets/settings/badge
         While being logged in into Codecov, navigate to Settings->Badge and copy the markdown badge.
         Copy the image part of the markdown badge here.
     `"Open Codecov page"` - this text will be shown on hover
 -->
-[3]: https://codecov.io/gh/eseiler/ksets-cpp/branch/main/graph/badge.svg "Open Codecov page"
+[3]: https://codecov.io/gh/eseiler/ksets/branch/main/graph/badge.svg "Open Codecov page"
 <!--
     This is the Codecov badge link:
-        Codecov offers badges: https://app.codecov.io/gh/eseiler/ksets-cpp/settings/badge
+        Codecov offers badges: https://app.codecov.io/gh/eseiler/ksets/settings/badge
         While being logged in into Codecov, navigate to Settings->Badge and copy the markdown badge.
         Copy the URL part of the markdown badge here.
 -->
-[4]: https://codecov.io/gh/eseiler/ksets-cpp
+[4]: https://codecov.io/gh/eseiler/ksets
 
 This is a template for C++ app developers.
 You can easily use this template and modify the existing code to suit your needs.
@@ -68,7 +68,7 @@ If you want to build an app, do the following:
 0. You need to be signed in with a **GitHub account**.
 1. Press the `Use this template`-Button to create your own repository. See [GitHub's documentation](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/creating-a-repository-from-a-template) for more information.
 2. **Wait** for GitHub actions to create a commit in your new repository. The commit message will be `Initialise repository` and it will replace placeholders in the code. Afterwards, the README in your repository will be customised to your repository, among other things.
-3. **Clone** your repository locally: `git clone git@github.com:eseiler/ksets-cpp.git`
+3. **Clone** your repository locally: `git clone git@github.com:eseiler/ksets.git`
 4. <details><summary>Build and test the app (example) </summary>
     In your local repository clone, you can do the following to build and test your app:
 
@@ -76,29 +76,29 @@ If you want to build an app, do the following:
     mkdir build        # create build directory
     cd build           # step into build directory
     cmake ..           # call cmake on the repository
-    make               # build the app ksets-cpp
+    make               # build the app ksets
     make check         # build and run tests
-    ./bin/ksets-cpp # Execute the app (prints a short help page)
+    ./bin/ksets # Execute the app (prints a short help page)
     ```
    </details>
 
 ## Setting up Codecov (optional)
 
-1. Go to https://codecov.io/gh/eseiler/ksets-cpp.
+1. Go to https://codecov.io/gh/eseiler/ksets.
 2. Sign in with your GitHub account.
-3. Go to https://app.codecov.io/gh/eseiler/ksets-cpp/config/general.<br>
+3. Go to https://app.codecov.io/gh/eseiler/ksets/config/general.<br>
    If the repository cannot be found, go to https://app.codecov.io/gh/eseiler and click `Resync`.<br>
    Then try again.
 4. Copy the `Repository Upload Token`.
-5. Go to https://github.com/eseiler/ksets-cpp/settings/secrets/actions.
+5. Go to https://github.com/eseiler/ksets/settings/secrets/actions.
 6. Add a `New repository secret` with the name `CODECOV_TOKEN` and the value of the `Repository Upload Token`.
 7. Done! The next push to your repository will create a Codecov report.
 
 ## Setting up permissions for Lint action (optional)
 
-1. Go to https://github.com/eseiler/ksets-cpp/settings/actions.
+1. Go to https://github.com/eseiler/ksets/settings/actions.
 2. Under `Workflow permissions`, at the very bottom, tick `Allow GitHub Actions to create and approve pull requests` and click `Save`.
-3. You can go to https://github.com/eseiler/ksets-cpp/actions/workflows/lint.yml and click `Run workflow` to run linting.
+3. You can go to https://github.com/eseiler/ksets/actions/workflows/lint.yml and click `Run workflow` to run linting.
 
 ## Instructions for SeqAn3 Tutorial Purposes:
 
@@ -124,7 +124,7 @@ If you want to add a new cpp file (e.g., `tutorial1.cpp`) that is compiled and l
     ```cmake
     # Add another cpp file.
     add_executable (tutorial01 tutorial01.cpp)
-    target_link_libraries (tutorial01 PRIVATE "ksets-cpp_lib")
+    target_link_libraries (tutorial01 PRIVATE "ksets_lib")
     ```
 3. Go to the build directory `cd build`
 4. Refresh CMake `cmake .`
